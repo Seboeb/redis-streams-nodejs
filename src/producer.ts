@@ -10,6 +10,6 @@ export class RedisProducer<S extends RedisScripts = RedisScripts> {
   }
 
   add(stream: StreamMessageId, message: StreamMessageData) {
-    this.client.xAdd(stream, '*', message);
+    return this.client.xAdd(stream, '*', message);
   }
 }
